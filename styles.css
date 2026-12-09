@@ -1,0 +1,109 @@
+html {
+      overflow-x: clip;
+    }
+
+body {
+      background-color: #FAF7F2;
+      color: #1A4D2E;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(rgba(26, 77, 46, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overscroll-behavior: contain;
+    }
+
+    .destination-modal-panel {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .dest-card:hover .dest-img {
+      transform: scale(1.06);
+    }
+
+    .plan-switcher {
+      display: inline-flex;
+      gap: 0.25rem;
+      margin-top: 0.75rem;
+      padding: 0.25rem;
+      border: 1px solid rgba(26, 77, 46, 0.12);
+      border-radius: 9999px;
+      background: #FAF7F2;
+    }
+
+    .plan-option {
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      padding: 0.5rem 0.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plan-option:focus-visible {
+      outline: 2px solid #D96B27;
+      outline-offset: 2px;
+    }
+
+    .plan-option-active {
+      background: #1A4D2E;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(26, 77, 46, 0.2);
+    }
+
+    .plan-option-active[data-plan-selector="premium"] {
+      background: linear-gradient(135deg, #1A4D2E, #8B5E34);
+      box-shadow: 0 3px 12px rgba(139, 94, 52, 0.28);
+    }
+
+    .plan-option-inactive {
+      background: #fff;
+      color: #1A4D2E;
+    }
+
+    .plan-option-inactive:hover {
+      background: #F0EAE0;
+    }
+
+    .dest-card[data-selected-plan="premium"] [data-plan-price] {
+      color: #A45D2D;
+    }
+
+    @media (max-width: 767px) {
+      #destinations-grid {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: 4px 2px 1rem;
+      }
+
+      #destinations-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      #destinations-grid .dest-card {
+        flex: 0 0 88%;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* Smooth accordion transition */
+    .faq-answer {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+    }
